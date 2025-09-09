@@ -280,6 +280,13 @@
 
       .nav-btn {
         text-align: center;
+        min-height: 48px;
+        padding: 14px 20px;
+      }
+
+      .btn {
+        min-height: 48px;
+        padding: 16px 25px;
       }
 
       .admin-table {
@@ -296,8 +303,138 @@
         gap: 4px;
       }
 
+      .admin-actions button {
+        min-height: 40px;
+        padding: 8px 12px;
+        font-size: 0.8rem;
+      }
+
       .stats-grid {
         grid-template-columns: 1fr;
+      }
+
+      .form-group input {
+        min-height: 48px;
+        padding: 16px;
+        font-size: 1rem;
+      }
+    }
+
+    /* Extra small screens for Android */
+    @media (max-width: 480px) {
+      .container {
+        padding: 10px;
+      }
+
+      .header {
+        padding: 25px 15px;
+      }
+
+      .header h1 {
+        font-size: 1.8rem;
+      }
+
+      .header p {
+        font-size: 0.9rem;
+      }
+
+      .nav-btn {
+        padding: 16px 18px;
+        font-size: 0.9rem;
+        min-height: 48px;
+        width: 100%;
+        margin-bottom: 0.5rem;
+      }
+
+      .btn {
+        padding: 18px 20px;
+        font-size: 0.9rem;
+        min-height: 48px;
+        width: 100%;
+        margin-bottom: 0.5rem;
+      }
+
+      .admin-table th,
+      .admin-table td {
+        padding: 8px 6px;
+        font-size: 0.8rem;
+      }
+
+      .admin-actions button {
+        min-height: 44px;
+        padding: 10px 8px;
+        font-size: 0.75rem;
+      }
+
+      .form-group input {
+        min-height: 48px;
+        padding: 14px 12px;
+        font-size: 1rem;
+      }
+
+      .stat-card {
+        padding: 20px 15px;
+      }
+
+      .stat-card .number {
+        font-size: 2rem;
+      }
+    }
+
+    /* Very small Android screens */
+    @media (max-width: 360px) {
+      .container {
+        padding: 8px;
+      }
+
+      .header {
+        padding: 20px 12px;
+      }
+
+      .header h1 {
+        font-size: 1.6rem;
+      }
+
+      .nav-btn {
+        padding: 14px 16px;
+        font-size: 0.85rem;
+        min-height: 48px;
+      }
+
+      .btn {
+        padding: 16px 18px;
+        font-size: 0.85rem;
+        min-height: 48px;
+      }
+
+      .admin-card {
+        padding: 20px 12px;
+      }
+
+      .admin-table th,
+      .admin-table td {
+        padding: 6px 4px;
+        font-size: 0.75rem;
+      }
+
+      .admin-actions button {
+        min-height: 40px;
+        padding: 8px 6px;
+        font-size: 0.7rem;
+      }
+
+      .form-group input {
+        min-height: 48px;
+        padding: 12px 10px;
+        font-size: 1rem;
+      }
+
+      .stat-card {
+        padding: 15px 10px;
+      }
+
+      .stat-card .number {
+        font-size: 1.8rem;
       }
     }
 
@@ -650,8 +787,46 @@
     // Handle add admin
     document.getElementById('add-admin-btn').addEventListener('click', addNewAdmin);
 
+    // Real-time data synchronization
+    window.addEventListener('storage', function(e) {
+      if (e.key === 'tunasGurindamAdminCredentials') {
+        console.log('Admin credentials changed in another tab, reloading...');
+        loadAdminCredentialsFromStorage();
+        displayAdminTable();
+        updateStats();
+      }
+    });
+
+    // Manual refresh function for kelola admin
+    function manualRefreshKelolaAdmin() {
+      console.log('Manual refresh triggered in kelola admin');
+      loadAdminCredentialsFromStorage();
+      displayAdminTable();
+      updateStats();
+      showAlert('✅ Data admin berhasil di-refresh!', 'success');
+    }
+
+    // Add refresh button to header
+    function addKelolaAdminRefreshButton() {
+      const navButtons = document.querySelector('.nav-buttons');
+      if (navButtons) {
+        const refreshBtn = document.createElement('a');
+        refreshBtn.href = '#';
+        refreshBtn.innerHTML = '🔄 Sync Admin';
+        refreshBtn.className = 'nav-btn';
+        refreshBtn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+        refreshBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          manualRefreshKelolaAdmin();
+        });
+
+        navButtons.appendChild(refreshBtn);
+      }
+    }
+
     // Initialize
     loadAdminCredentialsFromStorage();
+    addKelolaAdminRefreshButton();
   </script>
 </body>
 </html>

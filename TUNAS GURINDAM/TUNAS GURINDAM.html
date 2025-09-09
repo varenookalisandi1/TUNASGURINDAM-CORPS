@@ -154,9 +154,29 @@
       margin-top: 0.5rem;
     }
     /* Responsive */
+    @media (max-width: 768px) {
+      .container, #check-page {
+        padding: 1.8rem 2rem;
+        margin: 1rem;
+      }
+      .logo-circle {
+        width: 100px;
+        height: 100px;
+      }
+      h1, #check-page h2 {
+        font-size: 1.6rem;
+      }
+      button {
+        padding: 0.8rem 2.5rem;
+        font-size: 1.2rem;
+        min-height: 48px; /* Better touch target */
+      }
+    }
+
     @media (max-width: 480px) {
       .container, #check-page {
         padding: 1.5rem 1.8rem;
+        margin: 0.5rem;
       }
       .logo-circle {
         width: 90px;
@@ -167,6 +187,52 @@
       }
       h1, #check-page h2 {
         font-size: 1.4rem;
+      }
+      button {
+        padding: 0.9rem 2rem;
+        font-size: 1.1rem;
+        min-height: 48px;
+      }
+      input[type="text"], input[type="password"] {
+        padding: 0.8rem 1rem;
+        font-size: 1rem;
+        min-height: 48px;
+      }
+    }
+
+    /* Extra small screens (Android phones) */
+    @media (max-width: 360px) {
+      .container, #check-page {
+        padding: 1.2rem 1.5rem;
+        margin: 0.3rem;
+        max-width: 95%;
+      }
+      .logo-circle {
+        width: 80px;
+        height: 80px;
+      }
+      h1, #check-page h2 {
+        font-size: 1.3rem;
+        line-height: 1.2;
+      }
+      button {
+        padding: 1rem 1.5rem;
+        font-size: 1rem;
+        min-height: 48px;
+        width: 100%;
+        margin-bottom: 0.5rem;
+      }
+      input[type="text"], input[type="password"] {
+        padding: 0.9rem 1rem;
+        font-size: 1rem;
+        min-height: 48px;
+      }
+      #countdown {
+        font-size: 1rem;
+      }
+      .result-passed, .result-not-found, .result-admin {
+        font-size: 1.4rem;
+        padding: 1rem 1.5rem;
       }
     }
 /* Styles for result display */
@@ -571,6 +637,88 @@
     // Update countdown setiap detik
     setInterval(updateCountdown, 1000);
     updateCountdown(); // Update awal
+
+    // Real-time data synchronization
+    window.addEventListener('storage', function(e) {
+      if (e.key === 'tunasGurindamStudents') {
+        console.log('Student data changed in another tab, reloading...');
+        loadStudentsFromStorage();
+        // If on check page, refresh the current display
+        if (checkPage.style.display !== 'none') {
+          const currentInput = nameInput.value.trim();
+          if (currentInput) {
+            // Re-trigger search if there's input
+            checkForm.dispatchEvent(new Event('submit'));
+          }
+        }
+      } else if (e.key === 'tunasGurindamReleaseDate') {
+        console.log('Release date changed, updating countdown...');
+        const saved = localStorage.getItem('tunasGurindamReleaseDate');
+        if (saved) {
+          releaseDate = new Date(saved);
+          updateCountdown();
+        }
+      }
+    });
+
+    // Manual refresh function
+    function manualRefresh() {
+      console.log('Manual refresh triggered');
+      loadStudentsFromStorage();
+      updateStats();
+      updateCountdown();
+
+      // Show success message
+      if (typeof showAlert === 'function') {
+        showAlert('✅ Data berhasil di-refresh!', 'success');
+      } else {
+        alert('Data berhasil di-refresh!');
+      }
+    }
+
+    // Add refresh button to the page
+    function addRefreshButton() {
+      const refreshBtn = document.createElement('button');
+      refreshBtn.id = 'manual-refresh-btn';
+      refreshBtn.innerHTML = '🔄 Refresh Data';
+      refreshBtn.style.cssText = `
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.9);
+        border: 2px solid #4f46e5;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        color: #4f46e5;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+      `;
+
+      refreshBtn.addEventListener('click', manualRefresh);
+      refreshBtn.addEventListener('mouseenter', function() {
+        this.style.transform = 'scale(1.1)';
+        this.style.boxShadow = '0 6px 20px rgba(79, 70, 229, 0.4)';
+      });
+      refreshBtn.addEventListener('mouseleave', function() {
+        this.style.transform = 'scale(1)';
+        this.style.boxShadow = '0 4px 12px rgba(0,0,0,0.2)';
+      });
+
+      document.body.appendChild(refreshBtn);
+    }
+
+    // Add refresh button when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      addRefreshButton();
+    });
 
     // Check for URL parameters and auto-search
     function checkURLParameters() {

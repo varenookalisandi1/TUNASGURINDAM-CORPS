@@ -211,6 +211,35 @@
       text-decoration: underline;
     }
 
+    @media (max-width: 768px) {
+      .login-container {
+        padding: 35px 25px;
+        max-width: 400px;
+      }
+
+      .login-header h1 {
+        font-size: 2.2rem;
+      }
+
+      .login-btn {
+        padding: 16px 30px;
+        font-size: 1.1rem;
+        min-height: 48px;
+      }
+
+      .secondary-btn {
+        padding: 14px 25px;
+        font-size: 1rem;
+        min-height: 44px;
+      }
+
+      .form-group input {
+        padding: 16px;
+        font-size: 1rem;
+        min-height: 48px;
+      }
+    }
+
     @media (max-width: 480px) {
       .login-container {
         padding: 30px 20px;
@@ -223,6 +252,65 @@
       .nav-links a {
         display: block;
         margin: 10px 0;
+      }
+
+      .login-btn {
+        padding: 18px 25px;
+        font-size: 1rem;
+        min-height: 48px;
+      }
+
+      .secondary-btn {
+        padding: 16px 20px;
+        font-size: 0.95rem;
+        min-height: 44px;
+      }
+
+      .form-group input {
+        padding: 16px 14px;
+        font-size: 1rem;
+        min-height: 48px;
+      }
+    }
+
+    /* Very small Android screens */
+    @media (max-width: 360px) {
+      .login-container {
+        padding: 25px 15px;
+        margin: 10px;
+      }
+
+      .login-header h1 {
+        font-size: 1.8rem;
+      }
+
+      .login-header p {
+        font-size: 0.9rem;
+      }
+
+      .login-btn {
+        padding: 16px 20px;
+        font-size: 0.95rem;
+        min-height: 48px;
+        width: 100%;
+      }
+
+      .secondary-btn {
+        padding: 14px 18px;
+        font-size: 0.9rem;
+        min-height: 44px;
+        width: 100%;
+      }
+
+      .form-group input {
+        padding: 14px 12px;
+        font-size: 1rem;
+        min-height: 48px;
+      }
+
+      .error-message, .success-message {
+        padding: 12px;
+        font-size: 0.9rem;
       }
     }
   </style>
